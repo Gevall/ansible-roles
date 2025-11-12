@@ -1,0 +1,13 @@
+---
+
+#- name: Print hostname 1
+#  user:
+#    name: "{{ inventory_hostname }}"
+#    state: present
+#
+- name: Print hostname 2
+  debug:
+    msg: |
+       Inventory hostname:{{ inventory_hostname }}
+       Real hostname: {{ ansible_hostname }}
+       ip address: {{ ansible_default_ipv4.address }}

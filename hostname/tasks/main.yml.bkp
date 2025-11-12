@@ -1,0 +1,25 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for hostname
+
+- name: Проверка текущего имени
+  command: hostname
+  register: current_hostname
+  changed_when: false
+
+- name: Смотрим текущее имя
+  debug:
+    msg: "Текущее имя {{ current_hostname.stdout }}"
+
+- name: Ставим новое имя
+  ansible.builtin.hostname:
+    name: "{{ new_hostname }}"
+#  when: current_hostname.stdout != new_hostname
+
+- name: Проверка применившихся изменений имени
+  ansible.builtin.command: hostname
+  register: new_hostname
+
+- name: Вывод результата проверки применения имени
+  debug:
+    msg: "Новое имя сервера: {{ new_hostname.stdout }}"
